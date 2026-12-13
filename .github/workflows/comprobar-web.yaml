@@ -29,6 +29,12 @@ jobs:
                 docker run -d --name web-test -p 8095:80 \
                 -v "$GITHUB_WORKSPACE:/usr/local/apache2/htdocs/:ro" \
                 httpd:2.4
+
+            - name: comprobar que el contenedor esta arrancado
+              run: |
+                  docker ps -a
+                  docker port web-test
+                  docker logs web-test
             
             - name: comprobar que apache funciona
               run: |
@@ -36,7 +42,7 @@ jobs:
                      --retry-connrefused \
                      --retry-delay 2 \
                      --fail \
-                     http://localhost:8090/ \
+                     http://localhost:8095/ \
                      -o respuesta.html
             
             - name: Comprobar el contenido de la pagina
